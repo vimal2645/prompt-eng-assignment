@@ -1,0 +1,37 @@
+# Production-Ready Prompt Engineering System
+
+A robust, production-ready Prompt Engineering system built for the Tayana Academy AI Engineering Assessment. This project demonstrates structured JSON generation, ReAct agent reasoning, and prompt injection defenses using a local LLM.
+
+## 🚀 Features Implemented
+* **Structured Generation & Constrained Decoding:** Uses `Pydantic` and strict JSON schemas to force deterministic structured outputs from the LLM.
+* **Prompt Security (Guardrails):** Implements a Dual-LLM pattern to detect malicious prompts (jailbreaks) and uses XML tagging (`<user_input>`) to prevent system prompt leakage.
+* **ReAct Agent:** An autonomous reasoning loop (`Thought -> Action -> Observation -> Final Answer`) that successfully interacts with external tools.
+* **Validation & Retries:** Automated error handling that catches `ValidationError` exceptions and re-prompts the model if the JSON schema is violated.
+
+## 🛠️ Tech Stack
+* **Language:** Python 3
+* **Libraries:** `openai` (Python SDK), `pydantic`
+* **Model:** Executed 100% locally using **LM Studio** and `qwen2.5-1.5b-instruct`.
+
+## ⚙️ Setup & Execution
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/vimal2645/prompt-engineering-system.git](https://github.com/vimal2645/prompt-engineering-system.git)
+   cd prompt-engineering-system
+   Install dependencies:
+
+Bash
+pip install -r requirements.txt
+Start Local Server:
+
+Open LM Studio.
+
+Load the qwen2.5-1.5b-instruct model.
+
+Start the Local Server on http://localhost:1234.
+
+Run the validation test suite:
+
+Bash
+python run_tests.py
